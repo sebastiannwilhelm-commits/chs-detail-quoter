@@ -1,5 +1,6 @@
 "use client";
 
+import { contactMailtoHref } from "@/lib/contact";
 import { useMemo, useState } from "react";
 
 export type VehicleSize = "coupe" | "sedan" | "suv" | "truck";
@@ -41,6 +42,17 @@ export function InstantQuoteCalculator() {
     () => PRICE_TABLE[service][vehicle],
     [service, vehicle],
   );
+
+  const bookingHref = useMemo(() => {
+    const vehicleLabel =
+      VEHICLES.find((v) => v.id === vehicle)?.label ?? vehicle;
+    const serviceLabel =
+      SERVICES.find((s) => s.id === service)?.label ?? service;
+    return contactMailtoHref(
+      "Mobile detailing booking request",
+      `Hi Sebastian,\n\nI'd like to book a mobile detailing appointment.\n\nVehicle: ${vehicleLabel}\nService: ${serviceLabel}\nEstimated quote: ${formatPrice(price)}\n\nPlease reply with your availability.\n\nThank you!`,
+    );
+  }, [vehicle, service, price]);
 
   return (
     <div className="rounded-2xl border border-white/10 bg-zinc-900/80 p-5 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-6">
@@ -118,19 +130,12 @@ export function InstantQuoteCalculator() {
         </p>
       </div>
 
-      <button
-        type="button"
+      <a
+        href={bookingHref}
         className="mt-5 flex min-h-[52px] w-full items-center justify-center rounded-full bg-gradient-to-r from-champagne-500 to-champagne-400 text-sm font-semibold text-ink-950 shadow-lg shadow-champagne-500/15 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-400"
-        onClick={() => {
-          const vehicleLabel =
-            VEHICLES.find((v) => v.id === vehicle)?.label ?? vehicle;
-          const serviceLabel =
-            SERVICES.find((s) => s.id === service)?.label ?? service;
-          window.location.href = `mailto:book@luxemobiledetail.example?subject=${encodeURIComponent("Booking request")}&body=${encodeURIComponent(`Vehicle: ${vehicleLabel}\nService: ${serviceLabel}\nEstimated quote: ${formatPrice(price)}`)}`;
-        }}
       >
         Book Now
-      </button>
+      </a>
     </div>
   );
 }

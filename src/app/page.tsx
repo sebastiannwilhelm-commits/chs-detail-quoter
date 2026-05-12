@@ -1,4 +1,8 @@
 import { InstantQuoteCalculator } from "@/components/InstantQuoteCalculator";
+import {
+  contactMailtoHref,
+  contactTelHref,
+} from "@/lib/contact";
 
 export default function Home() {
   return (
@@ -32,7 +36,7 @@ export default function Home() {
             attention to your curb. Serving your neighborhood—same-day slots
             when available.
           </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:mt-10 sm:flex-row sm:gap-4">
+          <div className="mt-8 flex w-full max-w-md flex-col items-stretch justify-center gap-3 sm:mx-auto sm:mt-10 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
             <a
               href="#quote"
               className="inline-flex w-full min-h-[48px] items-center justify-center rounded-full bg-gradient-to-r from-champagne-500 to-champagne-400 px-8 text-sm font-semibold text-ink-950 shadow-lg shadow-champagne-500/20 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-400 sm:w-auto"
@@ -40,10 +44,19 @@ export default function Home() {
               Get instant quote
             </a>
             <a
-              href="tel:+15555550123"
+              href={contactTelHref()}
               className="inline-flex w-full min-h-[48px] items-center justify-center rounded-full border border-white/15 bg-white/5 px-8 text-sm font-medium text-zinc-200 backdrop-blur transition hover:border-white/25 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/40 sm:w-auto"
             >
-              Call us
+              Call us · 843-259-3187
+            </a>
+            <a
+              href={contactMailtoHref(
+                "Mobile detailing inquiry",
+                `Hi Sebastian,\n\nI'd like to reach out about mobile detailing.\n\nThanks!`,
+              )}
+              className="inline-flex w-full min-h-[48px] items-center justify-center rounded-full border border-white/15 bg-white/5 px-8 text-sm font-medium text-zinc-200 backdrop-blur transition hover:border-white/25 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/40 sm:w-auto"
+            >
+              Email us
             </a>
           </div>
         </div>
