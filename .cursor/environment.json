@@ -1,0 +1,10 @@
+{
+  "name": "chs-detail-quoter",
+  "install": "npm install",
+  "terminals": [
+    {
+      "name": "next-dev",
+      "command": "npm run dev"
+    }
+  ]
+}
